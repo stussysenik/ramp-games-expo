@@ -48,30 +48,34 @@ export default function SkateHud({
         { paddingTop: insets.top + S.s2, paddingBottom: insets.bottom + S.s2 },
       ]}
     >
-      {/* TOP zone */}
+      {/* TOP zone — stats + the timed prompt live here so the skater's
+          airborne trick in screen-center is never occluded. */}
       <View pointerEvents="box-none">
         <StatsBar snap={snap} compact={compact} />
         <Standings board={snap.board} liveScore={snap.score} />
+        <View style={styles.promptSlot} pointerEvents="box-none">
+          {snap.windowOpen && snap.target ? (
+            <TrickPrompt
+              target={snap.target}
+              combos={snap.combos}
+              progress={snap.comboProgress}
+              miss={snap.inputStatus === 'miss'}
+              windowFrac={windowFrac}
+            />
+          ) : snap.flash ? (
+            <FlashSticker
+              label={snap.flash.trick.label}
+              gained={snap.flash.gained}
+              mult={snap.flash.mult}
+              color={snap.flash.trick.color}
+            />
+          ) : null}
+        </View>
       </View>
 
-      {/* CENTER zone (flexible) */}
+      {/* CENTER zone — left clear for the skater; only the transient bail
+          stamp flashes here (time-exclusive with an airborne trick). */}
       <View style={styles.center} pointerEvents="box-none">
-        {snap.windowOpen && snap.target ? (
-          <TrickPrompt
-            target={snap.target}
-            combos={snap.combos}
-            progress={snap.comboProgress}
-            miss={snap.inputStatus === 'miss'}
-            windowFrac={windowFrac}
-          />
-        ) : snap.flash ? (
-          <FlashSticker
-            label={snap.flash.trick.label}
-            gained={snap.flash.gained}
-            mult={snap.flash.mult}
-            color={snap.flash.trick.color}
-          />
-        ) : null}
         {snap.bail ? <BailSticker /> : null}
       </View>
 
@@ -314,6 +318,7 @@ function OverScreen({
 const styles = StyleSheet.create({
   fill: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, justifyContent: 'space-between' },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  promptSlot: { alignItems: 'center', justifyContent: 'flex-start', marginTop: S.s3, minHeight: 128 },
 
   stats: {
     flexDirection: 'row',

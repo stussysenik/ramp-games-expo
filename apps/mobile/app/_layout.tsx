@@ -13,11 +13,12 @@ export default function RootLayout() {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaProvider>
-        <StatusBar style="light" />
+        {/* dark icons on the light paper hub + light game skies */}
+        <StatusBar style="dark" />
         <Stack
           screenOptions={{
             headerShown: false,
-            contentStyle: { backgroundColor: '#0c0b12' },
+            contentStyle: { backgroundColor: '#fffdf7' },
             animation: 'fade',
           }}
         />

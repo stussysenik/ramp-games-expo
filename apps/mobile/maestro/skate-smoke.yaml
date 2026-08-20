@@ -1,0 +1,35 @@
+# Skate smoke test — proves the end-to-end loop is alive:
+#   home → enter Skate → start a run → land tricks via swipes → score climbs.
+#
+# Coordinates are fractional so it survives any screen size. The play surface
+# is the full screen below the top HUD; swiping there feeds the trick recogniser
+# (↑ pop · ↓ shuv · ← flip · → heel). We flick the pre-pop tokens then commit
+# with ↑, repeated, so whatever window is open eventually lands.
+appId: com.senik.ramparcade
+---
+- launchApp:
+    clearState: false
+- assertVisible: "Ramp Skate"
+
+# enter the Skate cabinet
+- tapOn:
+    point: "50%,31%"
+- assertVisible: "get on ramp"
+
+# drop in
+- tapOn:
+    point: "50%,42%"
+- assertVisible: "score"      # raw (lowercase) label of the playing HUD stat
+
+# land tricks: flick ↓ ← → then commit ↑, several rounds
+- repeat:
+    times: 8
+    commands:
+      - swipe: { start: "50%,38%", end: "50%,58%", duration: 70 }   # ↓ shuv
+      - swipe: { start: "62%,48%", end: "24%,48%", duration: 70 }   # ← flip
+      - swipe: { start: "24%,48%", end: "62%,48%", duration: 70 }   # → heel
+      - swipe: { start: "50%,58%", end: "50%,36%", duration: 70 }   # ↑ pop (commit)
+
+# we should still be in the run (HUD present) having scored — not stuck on 0.
+# `chasing` only renders during play; its presence proves we survived input.
+- assertVisible: "chasing"

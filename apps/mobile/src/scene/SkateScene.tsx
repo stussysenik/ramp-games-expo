@@ -17,7 +17,7 @@ import { buildRampGeometry, LIP_X, LIP_Y, WIDTH } from '../lib/game/halfpipe';
 import { RIG, damp, frameDt } from './rig';
 import { toonGradient } from './toon';
 
-const BASE = { y: 10.5, z: 43 };
+const BASE = { y: 9.5, z: 37 };
 const TRAIL_TINT = '#ff2d87';
 const SKATER_TINT = '#ff3d8b';
 

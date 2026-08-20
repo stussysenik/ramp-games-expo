@@ -1,0 +1,10 @@
+# Maestro config for the Ramp arcade E2E flows.
+# Run a flow:   maestro test apps/mobile/maestro/skate-smoke.yaml
+# Run all:      maestro test apps/mobile/maestro/
+#
+# Target is the standalone dev build (com.senik.ramparcade), installed on a
+# booted simulator via `npx expo run:ios` (or on device with --device). This is
+# launcher-free, so flows drive the real app — not the Expo Go shell.
+appId: com.senik.ramparcade
+flows:
+  - "*.yaml"
